@@ -1,6 +1,7 @@
 package com.gzu.ctts.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.gzu.ctts.dto.LoginUserDTO;
 import com.gzu.ctts.entity.User;
 
 import java.util.List;
@@ -20,5 +21,7 @@ public interface UserService {
     User getByIdWithRoles(Long id);
 
     List<User> getPagesWithRoles(IPage<User> page);
+
+    String login(LoginUserDTO user);
 
 }

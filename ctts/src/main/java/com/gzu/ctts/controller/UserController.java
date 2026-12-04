@@ -3,6 +3,7 @@ package com.gzu.ctts.controller;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.gzu.ctts.common.Result;
+import com.gzu.ctts.dto.LoginUserDTO;
 import com.gzu.ctts.dto.UserDTO;
 import com.gzu.ctts.entity.User;
 import com.gzu.ctts.service.UserService;
@@ -30,7 +31,7 @@ public class UserController {
         return Result.success(userService.getAllUsers());
     }
 
-    @PostMapping
+    @PostMapping("/register")
     public Result<String> register(@RequestBody UserDTO userDTO) {
         User user = new User();
         BeanUtils.copyProperties(userDTO, user);
@@ -39,6 +40,12 @@ public class UserController {
         user.setPassword(passwordEncoder.encode(userDTO.getPassword()));
         userService.addUser(user);
         return Result.success("注册成功");
+    }
+
+    @PostMapping("/login")
+    public Result<String> login(@RequestBody LoginUserDTO loginDTO) {
+        String token = userService.login(loginDTO);
+        return Result.success(token);
     }
 
     @PutMapping("/{id}")
